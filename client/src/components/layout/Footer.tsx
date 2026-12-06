@@ -33,7 +33,7 @@ export default function Footer() {
               ort
             </span>
             <span aria-hidden="true" className="site-credit-full">
-              orient.com - Kathmandu, Nepal
+              orientstudio.com. - Kathmandu, Nepal
             </span>
           </a>
         </p>
