@@ -1,22 +1,19 @@
-import { useEffect, useState } from 'react';
-import { api } from '@/lib/api';
+import Header from '@/components/layout/Header';
+import BrandLogo from '@/components/brand/BrandLogo';
+import Footer from '@/components/layout/Footer';
+import ProjectGrid from '@/components/projects/ProjectGrid';
+import ProjectShowcase from '@/components/projects/ProjectShowcase';
 
 export default function Home() {
-  const [status, setStatus] = useState('checking…');
-
-  useEffect(() => {
-    api
-      .get<{ status: string }>('/health')
-      .then((r) => setStatus(r.status))
-      .catch(() => setStatus('unreachable'));
-  }, []);
-
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24">
-      <h1 className="font-display text-5xl font-semibold tracking-tight">Ready for the design.</h1>
-      <p className="mt-4 text-stone">
-        API status: <span className="font-mono text-ink">{status}</span>
-      </p>
-    </section>
+    <>
+      <main className="relative bg-[#241b16] text-[#17130f]">
+        <ProjectShowcase />
+        <Header />
+        <BrandLogo />
+        <ProjectGrid />
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react';
+import { featuredProjects } from '@/data/projects';
+
+export default function ProjectShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const project = featuredProjects[activeIndex];
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        setActiveIndex((current) => (current + 1) % featuredProjects.length);
+      }
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  function showProject(direction: -1 | 1) {
+    setActiveIndex((current) => (current + direction + featuredProjects.length) % featuredProjects.length);
+  }
+
+  return (
+    <section aria-label="Featured projects" className="relative min-h-screen overflow-hidden">
+      <img
+        key={project.image}
+        src={project.image}
+        alt={project.imageAlt}
+        fetchPriority="high"
+        className="project-image absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
+
+      <div className="absolute bottom-5 right-5 z-10 flex max-w-[min(25rem,calc(100%-2.5rem))] items-end gap-4 sm:bottom-8 sm:right-8">
+        <div
+          key={project.title}
+          className="project-caption border border-black/10 bg-[#f5f2ee]/90 px-3 py-2.5 sm:px-4 sm:py-3"
+          aria-live="polite"
+        >
+          <p className="text-[9px] font-light uppercase tracking-[0.14em] text-black/55">
+            {project.location}
+          </p>
+          <h1 className="mt-1 text-sm font-light leading-snug sm:text-base">{project.title}</h1>
+          <p className="mt-1 max-w-xs text-[11px] leading-relaxed text-black/70 sm:text-xs">
+            {project.description}
+          </p>
+        </div>
+        <div className="mb-1 flex shrink-0 items-center gap-2 text-white">
+          <button
+            type="button"
+            aria-label="Previous project"
+            onClick={() => showProject(-1)}
+            className="grid size-9 place-items-center border border-white/65 text-lg leading-none transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            &#8592;
+          </button>
+          <button
+            type="button"
+            aria-label="Next project"
+            onClick={() => showProject(1)}
+            className="grid size-9 place-items-center border border-white/65 text-lg leading-none transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            &#8594;
+          </button>
+        </div>
+      </div>
+      <p className="absolute bottom-8 left-8 z-10 hidden text-[10px] uppercase tracking-[0.14em] text-white/90 sm:block">
+        {String(activeIndex + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}
+      </p>
+    </section>
+  );
+}

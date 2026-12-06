@@ -1,9 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&display=swap');
 @import 'tailwindcss';
 
-/* Design tokens — replace with values from the design once provided. */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, sans-serif;
+  --font-display: 'DM Sans', ui-sans-serif, sans-serif;
 
   --color-ink: #111111;
   --color-paper: #fafaf8;
@@ -13,9 +13,106 @@
 
 @layer base {
   html {
-    @apply scroll-smooth;
+    @apply scroll-auto;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply m-0 bg-paper text-ink font-sans antialiased;
+    font-weight: 300;
+  }
+}
+
+@keyframes reveal-image {
+  from {
+    opacity: 0.6;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal-caption {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-image {
+  animation: reveal-image 800ms ease-out both;
+}
+
+.project-caption {
+  animation: reveal-caption 450ms ease-out both;
+}
+
+.wordmark-a {
+  stroke: currentColor;
+  transition: stroke 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-link:hover .wordmark-a,
+.brand-link:focus-visible .wordmark-a {
+  stroke: #111111;
+}
+
+.site-credit-short,
+.site-credit-full {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease,
+    margin 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-credit-short {
+  max-width: 3ch;
+  opacity: 1;
+}
+
+.site-credit-full {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+.site-credit:hover .site-credit-short,
+.site-credit:focus-visible .site-credit-short {
+  max-width: 0;
+  opacity: 0;
+}
+
+.site-credit:hover .site-credit-full,
+.site-credit:focus-visible .site-credit-full {
+  max-width: 30ch;
+  margin-left: 0.15em;
+  opacity: 1;
+}
+
+.project-vignette {
+  background: radial-gradient(ellipse at center, rgb(255 255 255 / 5%) 35%, rgb(255 255 255 / 48%) 100%);
+  opacity: 0;
+  transition: opacity 350ms ease-out;
+}
+
+.group:hover .project-vignette,
+.group:focus-within .project-vignette {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }

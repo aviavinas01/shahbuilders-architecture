@@ -6,8 +6,8 @@ import NotFound from '@/pages/NotFound';
 export default function App() {
   return (
     <Routes>
+      <Route index element={<Home />} />
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
