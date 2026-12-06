@@ -21,17 +21,6 @@
   }
 }
 
-@keyframes reveal-image {
-  from {
-    opacity: 0.6;
-    transform: scale(1.025);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes reveal-caption {
   from {
     opacity: 0;
@@ -44,11 +33,26 @@
 }
 
 .project-image {
-  animation: reveal-image 800ms ease-out both;
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 2400ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 3200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.project-image.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.project-image.is-outgoing {
+  opacity: 0;
+  transform: scale(1.015);
 }
 
 .project-caption {
-  animation: reveal-caption 450ms ease-out both;
+  animation: reveal-caption 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .wordmark-a {
@@ -113,6 +117,7 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }

@@ -1,32 +1,65 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { featuredProjects } from '@/data/projects';
 
 export default function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [isTransitionActive, setIsTransitionActive] = useState(true);
+  const activeIndexRef = useRef(0);
   const project = featuredProjects[activeIndex];
+  const previousProject = previousIndex === null ? null : featuredProjects[previousIndex];
+
+  const goToProject = useCallback((nextIndex: number) => {
+    const currentIndex = activeIndexRef.current;
+    if (nextIndex === currentIndex) return;
+
+    activeIndexRef.current = nextIndex;
+    setPreviousIndex(currentIndex);
+    setActiveIndex(nextIndex);
+    setIsTransitionActive(false);
+  }, []);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
-        setActiveIndex((current) => (current + 1) % featuredProjects.length);
+        goToProject((activeIndexRef.current + 1) % featuredProjects.length);
       }
     }, 6000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [goToProject]);
 
   function showProject(direction: -1 | 1) {
-    setActiveIndex((current) => (current + direction + featuredProjects.length) % featuredProjects.length);
+    const nextIndex =
+      (activeIndexRef.current + direction + featuredProjects.length) % featuredProjects.length;
+    goToProject(nextIndex);
   }
 
   return (
     <section aria-label="Featured projects" className="relative min-h-screen overflow-hidden">
+      {previousProject && (
+        <img
+          src={previousProject.image}
+          alt=""
+          aria-hidden="true"
+          className={`project-image absolute inset-0 z-0 h-full w-full object-cover ${
+            isTransitionActive ? 'is-outgoing' : 'is-visible'
+          }`}
+        />
+      )}
       <img
         key={project.image}
         src={project.image}
         alt={project.imageAlt}
         fetchPriority="high"
-        className="project-image absolute inset-0 h-full w-full object-cover"
+        onLoad={() => setIsTransitionActive(true)}
+        onError={() => setIsTransitionActive(true)}
+        onTransitionEnd={(event) => {
+          if (event.propertyName === 'opacity') setPreviousIndex(null);
+        }}
+        className={`project-image absolute inset-0 z-[1] h-full w-full object-cover ${
+          isTransitionActive ? 'is-visible' : ''
+        }`}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
 
@@ -64,7 +97,8 @@ export default function ProjectShowcase() {
         </div>
       </div>
       <p className="absolute bottom-8 left-8 z-10 hidden text-[10px] uppercase tracking-[0.14em] text-white/90 sm:block">
-        {String(activeIndex + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}
+        {String(activeIndex + 1).padStart(2, '0')} /{' '}
+        {String(featuredProjects.length).padStart(2, '0')}
       </p>
     </section>
   );
