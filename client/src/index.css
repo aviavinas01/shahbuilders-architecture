@@ -106,12 +106,30 @@
   transition: opacity 350ms ease-out;
 }
 
+.project-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .group:hover .project-vignette,
 .group:focus-within .project-vignette {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-card {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
