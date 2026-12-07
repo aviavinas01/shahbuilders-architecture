@@ -8,7 +8,7 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ReactLenis root options={{ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.85, anchors: true }}>
+    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9, anchors: true }}>
       <BrowserRouter>
         <App />
       </BrowserRouter>

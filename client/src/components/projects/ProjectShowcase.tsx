@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { featuredProjects } from '@/data/projects';
+import { optimizedImageUrl, responsiveImageSrcSet } from '@/lib/images';
 
 export default function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,9 +40,12 @@ export default function ProjectShowcase() {
     <section aria-label="Featured projects" className="relative min-h-screen overflow-hidden">
       {previousProject && (
         <img
-          src={previousProject.image}
+          src={optimizedImageUrl(previousProject.image, 1920, 82)}
+          srcSet={responsiveImageSrcSet(previousProject.image, [640, 960, 1280, 1600, 1920], 82)}
+          sizes="100vw"
           alt=""
           aria-hidden="true"
+          decoding="async"
           className={`project-image absolute inset-0 z-0 h-full w-full object-cover ${
             isTransitionActive ? 'is-outgoing' : 'is-visible'
           }`}
@@ -49,9 +53,12 @@ export default function ProjectShowcase() {
       )}
       <img
         key={project.image}
-        src={project.image}
+        src={optimizedImageUrl(project.image, 1920, 82)}
+        srcSet={responsiveImageSrcSet(project.image, [640, 960, 1280, 1600, 1920], 82)}
+        sizes="100vw"
         alt={project.imageAlt}
         fetchPriority="high"
+        decoding="async"
         onLoad={() => setIsTransitionActive(true)}
         onError={() => setIsTransitionActive(true)}
         onTransitionEnd={(event) => {

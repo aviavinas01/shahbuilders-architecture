@@ -1,4 +1,5 @@
 import { projects } from '@/data/projects';
+import { optimizedImageUrl, responsiveImageSrcSet } from '@/lib/images';
 
 export default function ProjectGrid() {
   return (
@@ -16,9 +17,12 @@ export default function ProjectGrid() {
             <article key={project.title} className="group min-w-0">
               <div className="relative aspect-[3/5] overflow-hidden bg-[#eeece9] md:aspect-[3/2]">
                 <img
-                  src={project.image}
+                  src={optimizedImageUrl(project.image, 960, 78)}
+                  srcSet={responsiveImageSrcSet(project.image, [320, 480, 640, 960, 1280], 78)}
+                  sizes="(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw"
                   alt={project.imageAlt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                 />
                 <div
