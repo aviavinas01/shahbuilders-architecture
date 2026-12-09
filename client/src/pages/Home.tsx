@@ -1,7 +1,9 @@
 import Header from '@/components/layout/Header';
 import BrandLogo from '@/components/brand/BrandLogo';
-import BrandQuoteSection from '@/components/brand/BrandQuoteSection';
+import CompanyNameSection from '@/components/brand/CompanyNameSection';
+import AboutUs from '@/components/brand/AboutUs';
 import Footer from '@/components/layout/Footer';
+import ContemporaryDesigns from '@/components/projects/ContemporaryDesigns';
 import ProjectGrid from '@/components/projects/ProjectGrid';
 import ProjectShowcase from '@/components/projects/ProjectShowcase';
 
@@ -12,8 +14,10 @@ export default function Home() {
         <ProjectShowcase />
         <Header />
         <BrandLogo />
-        <BrandQuoteSection />
+        <CompanyNameSection />
         <ProjectGrid />
+        <ContemporaryDesigns />
+        <AboutUs />
       </main>
       <Footer />
     </>
