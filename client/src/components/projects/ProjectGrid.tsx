@@ -1,8 +1,13 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router';
 import { projects } from '@/data/projects';
 import { optimizedImageUrl, responsiveImageSrcSet } from '@/lib/images';
 
-export default function ProjectGrid() {
+type ProjectGridProps = {
+  allProjects?: boolean;
+};
+
+export default function ProjectGrid({ allProjects = false }: ProjectGridProps) {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,25 +39,22 @@ export default function ProjectGrid() {
     <section id="projects" className="scroll-mt-0 bg-white px-4 pb-20 pt-12 text-black sm:px-8 sm:pb-28 sm:pt-24">
       <div className="mx-auto max-w-[1480px]">
         <div id="project-grid" ref={gridRef} className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 lg:gap-2">
-          <div className="col-span-2 flex min-h-44 flex-col items-start justify-between pb-3 pt-1 sm:min-h-56 lg:min-h-0 lg:pb-6">
+          <div className="col-span-2 flex min-h-44 flex-col items-start pb-3 pt-1 sm:min-h-56 lg:min-h-0 lg:pb-6">
             <h2 className="text-2xl font-normal uppercase tracking-tight sm:text-3xl">
               Projects
             </h2>
-            <a
-              href="#project-grid"
-              className="group inline-flex items-center gap-1 rounded-full bg-[#f3f3f3] py-1.5 pl-5 pr-1.5 text-xs font-medium text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-            >
-              <span className="px-2">View More</span>
-              <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-black text-base text-white transition-colors group-hover:bg-white group-hover:text-black">
-                &#8599;
-              </span>
-            </a>
           </div>
 
           {projects.map((project, index) => (
             <article
               key={project.title}
-              className="project-card group relative min-w-0 overflow-hidden bg-[#eeece9]"
+              className={`project-card group relative min-w-0 overflow-hidden bg-[#eeece9] ${
+                !allProjects && index >= 6
+                  ? 'hidden'
+                  : !allProjects && index >= 4
+                    ? 'hidden lg:block'
+                    : ''
+              }`}
               style={{ transitionDelay: `${(index % 4) * 110}ms` }}
             >
               <div className="relative aspect-[4/5] overflow-hidden lg:aspect-[0.92/1]">
@@ -86,6 +88,22 @@ export default function ProjectGrid() {
             </article>
           ))}
         </div>
+        {!allProjects && (
+          <div className="mt-10 flex justify-center sm:mt-14">
+            <Link
+              to="/projects"
+              className="group inline-flex items-center gap-1 rounded-full bg-[#f3f3f3] py-1.5 pl-5 pr-1.5 text-xs font-medium text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            >
+              <span className="px-2">More Projects</span>
+              <span
+                aria-hidden="true"
+                className="grid size-10 place-items-center rounded-full bg-black text-base text-white transition-colors group-hover:bg-white group-hover:text-black"
+              >
+                &#8599;
+              </span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
