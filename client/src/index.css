@@ -100,12 +100,6 @@
   opacity: 1;
 }
 
-.project-vignette {
-  background: radial-gradient(ellipse at center, rgb(255 255 255 / 5%) 35%, rgb(255 255 255 / 48%) 100%);
-  opacity: 0;
-  transition: opacity 350ms ease-out;
-}
-
 .project-card {
   opacity: 0;
   transform: translateY(16px);
@@ -117,11 +111,6 @@
 .project-card.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-.group:hover .project-vignette,
-.group:focus-within .project-vignette {
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
