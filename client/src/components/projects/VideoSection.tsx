@@ -31,12 +31,12 @@ export default function VideoSection() {
           href={videoPath}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex self-end items-center gap-1 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-xs font-medium text-black transition-colors hover:bg-[#e8e8e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="group inline-flex self-end items-center gap-1 rounded-full bg-[#f3f3f3] py-1.5 pl-5 pr-1.5 text-xs font-medium text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           <span className="px-2">Watch Film</span>
           <span
             aria-hidden="true"
-            className="grid size-10 place-items-center rounded-full bg-black text-base text-white"
+            className="grid size-10 place-items-center rounded-full bg-black text-base text-white transition-colors group-hover:bg-white group-hover:text-black"
           >
             &#8599;
           </span>
