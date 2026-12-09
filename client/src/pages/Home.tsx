@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import ContemporaryDesigns from '@/components/projects/ContemporaryDesigns';
 import ProjectGrid from '@/components/projects/ProjectGrid';
 import ProjectShowcase from '@/components/projects/ProjectShowcase';
+import VideoSection from '@/components/projects/VideoSection';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <BrandLogo />
         <CompanyNameSection />
         <ProjectGrid />
+        <VideoSection />
         <ContemporaryDesigns />
         <AboutUs />
       </main>
